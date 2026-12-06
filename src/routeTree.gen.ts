@@ -10,33 +10,89 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PagamentoAnnullatoRouteImport } from './routes/pagamento.annullato'
+import { Route as PagamentoConfermaRouteImport } from './routes/pagamento.conferma'
+import { Route as ProdottiIndexRouteImport } from './routes/prodotti.index'
+import { Route as ProdottiSlugRouteImport } from './routes/prodotti.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PagamentoAnnullatoRoute = PagamentoAnnullatoRouteImport.update({
+  id: '/pagamento/annullato',
+  path: '/pagamento/annullato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagamentoConfermaRoute = PagamentoConfermaRouteImport.update({
+  id: '/pagamento/conferma',
+  path: '/pagamento/conferma',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProdottiIndexRoute = ProdottiIndexRouteImport.update({
+  id: '/prodotti/',
+  path: '/prodotti/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProdottiSlugRoute = ProdottiSlugRouteImport.update({
+  id: '/prodotti/$slug',
+  path: '/prodotti/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/pagamento/annullato': typeof PagamentoAnnullatoRoute
+  '/pagamento/conferma': typeof PagamentoConfermaRoute
+  '/prodotti/$slug': typeof ProdottiSlugRoute
+  '/prodotti/': typeof ProdottiIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/pagamento/annullato': typeof PagamentoAnnullatoRoute
+  '/pagamento/conferma': typeof PagamentoConfermaRoute
+  '/prodotti/$slug': typeof ProdottiSlugRoute
+  '/prodotti': typeof ProdottiIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/pagamento/annullato': typeof PagamentoAnnullatoRoute
+  '/pagamento/conferma': typeof PagamentoConfermaRoute
+  '/prodotti/$slug': typeof ProdottiSlugRoute
+  '/prodotti/': typeof ProdottiIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/pagamento/annullato'
+    | '/pagamento/conferma'
+    | '/prodotti/$slug'
+    | '/prodotti/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/pagamento/annullato'
+    | '/pagamento/conferma'
+    | '/prodotti/$slug'
+    | '/prodotti'
+  id:
+    | '__root__'
+    | '/'
+    | '/pagamento/annullato'
+    | '/pagamento/conferma'
+    | '/prodotti/$slug'
+    | '/prodotti/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PagamentoAnnullatoRoute: typeof PagamentoAnnullatoRoute
+  PagamentoConfermaRoute: typeof PagamentoConfermaRoute
+  ProdottiSlugRoute: typeof ProdottiSlugRoute
+  ProdottiIndexRoute: typeof ProdottiIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +104,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pagamento/annullato': {
+      id: '/pagamento/annullato'
+      path: '/pagamento/annullato'
+      fullPath: '/pagamento/annullato'
+      preLoaderRoute: typeof PagamentoAnnullatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pagamento/conferma': {
+      id: '/pagamento/conferma'
+      path: '/pagamento/conferma'
+      fullPath: '/pagamento/conferma'
+      preLoaderRoute: typeof PagamentoConfermaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prodotti/': {
+      id: '/prodotti/'
+      path: '/prodotti'
+      fullPath: '/prodotti/'
+      preLoaderRoute: typeof ProdottiIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prodotti/$slug': {
+      id: '/prodotti/$slug'
+      path: '/prodotti/$slug'
+      fullPath: '/prodotti/$slug'
+      preLoaderRoute: typeof ProdottiSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PagamentoAnnullatoRoute: PagamentoAnnullatoRoute,
+  PagamentoConfermaRoute: PagamentoConfermaRoute,
+  ProdottiSlugRoute: ProdottiSlugRoute,
+  ProdottiIndexRoute: ProdottiIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

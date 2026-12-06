@@ -9,6 +9,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        shop: "shop-button bg-primary text-primary-foreground hover:bg-primary/90",
+        hero: "shop-button hero-button bg-accent text-accent-foreground hover:bg-accent/90",
+        shopSmall: "shop-button-small bg-primary text-primary-foreground hover:bg-primary/90",
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:

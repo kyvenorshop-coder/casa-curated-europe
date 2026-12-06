@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,12 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## Storefront architecture
+
+- Keep product IDs, integer EUR prices, specifications and image pointers in one browser-safe catalog module so pages and server checkout use the same authoritative products.
+- Create and verify hosted checkout through server functions using native HTTPS fetch; never accept prices or redirect origins from the browser or expose provider credentials.
+- Stripe owns checkout records and customer shipping data; the app returns only minimal payment status, not private checkout details.
+- Let Stripe choose the account-enabled payment methods instead of forcing card, because the account rejects explicit method selection.
