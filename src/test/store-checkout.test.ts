@@ -4,7 +4,7 @@ import { checkoutBody, checkoutInput } from "@/lib/checkout-data";
 
 describe("Prezzi del catalogo originale", () => {
   it.each([
-    ["robot-lavavetri-abir-wd8", 14999],
+    ["robot-lavavetri-kyvenor-wd8", 14999],
     ["fontana-automatica-gatti-kyvenor-freshflow", 4999],
     ["campanello-video-wireless-kyvenor-smart-campanello", 7299],
     ["dispenser-sapone-automatico-kyvenor-foamtouch", 3490],
@@ -28,7 +28,7 @@ describe("Regole di acquisto", () => {
     expect(shippingCountries).toContain("DE");
     expect(shippingCountries).toContain("ES");
     expect(shippingCountries).toContain("AT");
-    const body = checkoutBody("robot-lavavetri-abir-wd8", "https://example.com");
+    const body = checkoutBody("robot-lavavetri-kyvenor-wd8", "https://example.com");
     expect(
       [...body]
         .filter(([key]) => key.startsWith("shipping_address_collection[allowed_countries]"))
@@ -38,7 +38,7 @@ describe("Regole di acquisto", () => {
   it("spedizione gratuita", () => {
     expect(storePolicy.shippingCents).toBe(0);
     expect(
-      checkoutBody("robot-lavavetri-abir-wd8", "https://example.com").get(
+      checkoutBody("robot-lavavetri-kyvenor-wd8", "https://example.com").get(
         "shipping_options[0][shipping_rate_data][fixed_amount][amount]",
       ),
     ).toBe("0");
@@ -56,7 +56,7 @@ describe("Regole di acquisto", () => {
   it("non accetta importi inviati dal browser", () => {
     expect(
       checkoutInput.safeParse({
-        slug: "robot-lavavetri-abir-wd8",
+        slug: "robot-lavavetri-kyvenor-wd8",
         requestId: "6e5d9cd2-187f-4dbb-ab5d-78c81c3b52bc",
         priceCents: 1,
       }).success,

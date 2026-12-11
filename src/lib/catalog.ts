@@ -24,7 +24,7 @@ export type Product = {
 };
 export const products: Product[] = [
   {
-    slug: "robot-lavavetri-abir-wd8",
+    slug: "robot-lavavetri-kyvenor-wd8",
     name: "Kyvenor WD8",
     category: "Elettrodomestici per la casa",
     subtitle: "Robot lavavetri con pulizia intelligente AI",
@@ -150,7 +150,7 @@ export const products: Product[] = [
     gallery: [image7.url],
   },
 ];
-export const WD8_SLUG = "robot-lavavetri-abir-wd8";
+export const WD8_SLUG = "robot-lavavetri-kyvenor-wd8";
 export const shippingCountries = [
   "IT",
   "AT",
