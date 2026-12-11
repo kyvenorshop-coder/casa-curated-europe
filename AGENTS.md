@@ -37,3 +37,4 @@ use the editor.
 - Create and verify hosted checkout through server functions using native HTTPS fetch; never accept prices or redirect origins from the browser or expose provider credentials.
 - Stripe owns checkout records and customer shipping data; the app returns only minimal payment status, not private checkout details.
 - Let Stripe choose the account-enabled payment methods instead of forcing card, because the account rejects explicit method selection.
+- Keep remote agent tools under `src/lib/mcp/` and browser-local WebMCP registrations in the components that own their controls, so agent access stays separate from checkout credentials and customer data.
