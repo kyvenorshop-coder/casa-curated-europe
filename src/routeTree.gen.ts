@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as PagamentoAnnullatoRouteImport } from './routes/pagamento.annullato'
 import { Route as PagamentoConfermaRouteImport } from './routes/pagamento.conferma'
 import { Route as ProdottiIndexRouteImport } from './routes/prodotti.index'
@@ -18,6 +20,16 @@ import { Route as ProdottiSlugRouteImport } from './routes/prodotti.$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PagamentoAnnullatoRoute = PagamentoAnnullatoRouteImport.update({
@@ -43,6 +55,8 @@ const ProdottiSlugRoute = ProdottiSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/pagamento/annullato': typeof PagamentoAnnullatoRoute
   '/pagamento/conferma': typeof PagamentoConfermaRoute
   '/prodotti/$slug': typeof ProdottiSlugRoute
@@ -50,6 +64,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/pagamento/annullato': typeof PagamentoAnnullatoRoute
   '/pagamento/conferma': typeof PagamentoConfermaRoute
   '/prodotti/$slug': typeof ProdottiSlugRoute
@@ -58,6 +74,8 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/pagamento/annullato': typeof PagamentoAnnullatoRoute
   '/pagamento/conferma': typeof PagamentoConfermaRoute
   '/prodotti/$slug': typeof ProdottiSlugRoute
@@ -67,6 +85,8 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/auth'
+    | '/reset-password'
     | '/pagamento/annullato'
     | '/pagamento/conferma'
     | '/prodotti/$slug'
@@ -74,6 +94,8 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/auth'
+    | '/reset-password'
     | '/pagamento/annullato'
     | '/pagamento/conferma'
     | '/prodotti/$slug'
@@ -81,6 +103,8 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/auth'
+    | '/reset-password'
     | '/pagamento/annullato'
     | '/pagamento/conferma'
     | '/prodotti/$slug'
@@ -89,6 +113,8 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthRoute: typeof AuthRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   PagamentoAnnullatoRoute: typeof PagamentoAnnullatoRoute
   PagamentoConfermaRoute: typeof PagamentoConfermaRoute
   ProdottiSlugRoute: typeof ProdottiSlugRoute
@@ -102,6 +128,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pagamento/annullato': {
@@ -137,6 +177,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthRoute: AuthRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   PagamentoAnnullatoRoute: PagamentoAnnullatoRoute,
   PagamentoConfermaRoute: PagamentoConfermaRoute,
   ProdottiSlugRoute: ProdottiSlugRoute,
