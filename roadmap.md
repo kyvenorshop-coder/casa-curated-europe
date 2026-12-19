@@ -19,5 +19,5 @@ Verificata apertura Stripe Checkout reale senza addebiti; conferma di un pagamen
 
 - [x] Diagnosticare foto e pagamenti su www.kyvenor.com: foto 404 e variabile Stripe assente su Vercel.
 - [x] Rendere le foto del catalogo raggiungibili anche da Vercel e verificarle nel browser.
-- [ ] Aggiungere STRIPE_RESTRICTED_API_KEY alle variabili ambiente di Vercel e ripubblicare — richiede l’accesso Vercel dell’utente.
-- [ ] Verificare l’apertura di Stripe Checkout su www.kyvenor.com dopo la ripubblicazione.
+- [ ] Aggiungere STRIPE_RESTRICTED_API_KEY alle variabili ambiente Production di Vercel e pubblicare l’ultima versione — richiede l’accesso Vercel dell’utente; il controllo sul dominio pubblico segnala ancora la variabile assente.
+- [ ] Verificare foto e apertura di Stripe Checkout su www.kyvenor.com dopo la ripubblicazione — il controllo attuale trova ancora i vecchi indirizzi relativi delle foto e il pagamento non si apre.
