@@ -10,6 +10,12 @@ import action from "@/assets/wd8-in-azione-Da-0vBYf.jpg.asset.json";
 import details from "@/assets/wd8-dettagli-BgOi-wfj.jpg.asset.json";
 import specs from "@/assets/wd8-specifiche-oEQIhTuN.jpg.asset.json";
 
+const assetOrigin = "https://casa-curated-europe.lovable.app";
+
+function hostedImage(path: string) {
+  return new URL(path, assetOrigin).toString();
+}
+
 export type Product = {
   slug: string;
   name: string;
@@ -22,7 +28,7 @@ export type Product = {
   image: string;
   gallery: string[];
 };
-export const products: Product[] = [
+const catalog: Product[] = [
   {
     slug: "robot-lavavetri-kyvenor-wd8",
     name: "Kyvenor WD8",
@@ -150,6 +156,13 @@ export const products: Product[] = [
     gallery: [image7.url],
   },
 ];
+
+export const products: Product[] = catalog.map((product) => ({
+  ...product,
+  image: hostedImage(product.image),
+  gallery: product.gallery.map(hostedImage),
+}));
+
 export const WD8_SLUG = "robot-lavavetri-kyvenor-wd8";
 export const shippingCountries = [
   "IT",

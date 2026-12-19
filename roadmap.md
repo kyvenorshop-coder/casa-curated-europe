@@ -14,3 +14,10 @@ Verificata apertura Stripe Checkout reale senza addebiti; conferma di un pagamen
 - [ ] Applicare la modalità di accesso scelta dall’utente — in attesa di consenso esplicito; la domanda è stata saltata.
 - [ ] Attivare il server MCP e gli strumenti nel browser — dipende dalla scelta dell’accesso.
 - [ ] Verificare manifest, ricerca catalogo e navigazione dell’agente — ricerca già testata; manifest e navigazione dopo l’attivazione.
+
+# Pubblicazione Vercel
+
+- [x] Diagnosticare foto e pagamenti su www.kyvenor.com: foto 404 e variabile Stripe assente su Vercel.
+- [x] Rendere le foto del catalogo raggiungibili anche da Vercel e verificarle nel browser.
+- [ ] Aggiungere STRIPE_RESTRICTED_API_KEY alle variabili ambiente di Vercel e ripubblicare — richiede l’accesso Vercel dell’utente.
+- [ ] Verificare l’apertura di Stripe Checkout su www.kyvenor.com dopo la ripubblicazione.

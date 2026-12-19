@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findProduct, shippingCountries, storePolicy } from "@/lib/catalog";
+import { findProduct, products, shippingCountries, storePolicy } from "@/lib/catalog";
 import { checkoutBody, checkoutInput } from "@/lib/checkout-data";
 
 describe("Prezzi del catalogo originale", () => {
@@ -21,6 +21,19 @@ describe("Prezzi del catalogo originale", () => {
     ).toBe(String(cents));
   });
 });
+describe("Immagini del catalogo", () => {
+  it("usa indirizzi pubblici completi anche per gli hosting esterni", () => {
+    for (const product of products) {
+      for (const image of [product.image, ...product.gallery]) {
+        const url = new URL(image);
+        expect(url.protocol).toBe("https:");
+        expect(url.hostname).toBe("casa-curated-europe.lovable.app");
+        expect(url.pathname).toContain("/__l5e/assets-v1/");
+      }
+    }
+  });
+});
+
 describe("Regole di acquisto", () => {
   it("accetta indirizzi italiani ed europei", () => {
     expect(shippingCountries).toContain("IT");

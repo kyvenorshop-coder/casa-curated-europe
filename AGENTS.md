@@ -38,3 +38,4 @@ use the editor.
 - Stripe owns checkout records and customer shipping data; the app returns only minimal payment status, not private checkout details.
 - Let Stripe choose the account-enabled payment methods instead of forcing card, because the account rejects explicit method selection.
 - Keep remote agent tools under `src/lib/mcp/` and browser-local WebMCP registrations in the components that own their controls, so agent access stays separate from checkout credentials and customer data.
+- The public production storefront is deployed to Vercel at www.kyvenor.com; keep catalog asset URLs absolute and mirror required server secrets in Vercel, because Lovable secrets and `/__l5e` routes are not available there.
