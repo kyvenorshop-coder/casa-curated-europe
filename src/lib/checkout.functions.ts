@@ -7,7 +7,7 @@ export const createCheckout = createServerFn({ method: "POST" })
   .inputValidator((input) => checkoutInput.parse(input))
   .handler(async ({ data }) => {
     setResponseHeader("Cache-Control", "no-store");
-    const key = process.env["STRIPE_RESTRICTED_API_KEY"];
+    const key = process.env["STRIPE_RESTRICTED_API_KEY"] ?? process.env["STRIPE_LIVE_API_KEY"];
     if (!key)
       return { url: null, error: "Il pagamento non è ancora disponibile. Riprova più tardi." };
     if (!findProduct(data.slug)) return { url: null, error: "Questo prodotto non è disponibile." };
@@ -38,7 +38,7 @@ export const verifyCheckout = createServerFn({ method: "POST" })
   .inputValidator((input) => sessionInput.parse(input))
   .handler(async ({ data }) => {
     setResponseHeader("Cache-Control", "no-store");
-    const key = process.env["STRIPE_RESTRICTED_API_KEY"];
+    const key = process.env["STRIPE_RESTRICTED_API_KEY"] ?? process.env["STRIPE_LIVE_API_KEY"];
     if (!key) return { status: "unavailable" as const, productName: null };
     try {
       const response = await fetch(
